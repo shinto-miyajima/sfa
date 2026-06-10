@@ -1,0 +1,1916 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// $primary: #dc392d;
+$primary: #BB3026;
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+  ox: 1650px
+);
+
+// Fonts
+@import url('https://fonts.bunny.net/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+@import url('https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.9.1/font/bootstrap-icons.min.css');
+
+// flatpickr
+@import "../../node_modules/flatpickr/dist/themes/airbnb.css";
+@import "../../node_modules/flatpickr/dist/plugins/monthSelect/style.css";
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "width": (
+        property: width,
+        class: w,
+        values: (
+            5: 5%,
+            8: 8%,
+            10: 10%,
+            15: 15%,
+            20: 20%,
+            30: 30%,
+            40: 40%,
+            60: 60%,
+            70: 70%,
+            80: 80%,
+            90: 90%,
+            95: 95%
+        )
+    ),
+    "height": (
+        property: height,
+        class: h,
+        values: (
+            10: 10%,
+            15: 15%,
+            20: 20%,
+            30: 30%,
+            40: 40%,
+            60: 60%,
+            70: 70%,
+            80: 80%,
+            90: 90%
+        )
+    ),
+    "font-size": (
+        property: font-size,
+        class: fs,
+        values: (
+            10: 10%,
+            15: 15%,
+            20: 20%,
+            30: 30%,
+            40: 40%,
+            60: 60%,
+            70: 70%,
+            80: 80%,
+            90: 90%
+        )
+    ),
+    "top": (
+        property: top,
+        values: (
+            1: 1%,
+            2: 2%,
+            5: 5%,
+            10: 10%,
+            25: 25%,
+            15: 15px
+        )
+    ),
+    "end": (
+        property: right,
+        class: end,
+        values: (
+            1: 1%,
+            2: 2%,
+            5: 5%,
+            10: 10%
+        )
+    ),
+  )
+);
+
+@import "bootstrap/scss/utilities/api";
+
+/*--------------------------------------------------------------
+# 共通
+--------------------------------------------------------------*/
+body {
+    font-family: 'Noto Sans JP', "Yu Gothic", YuGothic, "Hiragino Sans", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "Meiryo UI", "メイリオ", Meiryo, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif !important;
+    background: #fffafa;
+    color: #444444;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    margin: 0 !important;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .usual_sidebar {
+    display: none !important;
+  }
+}
+
+
+.responsive_sidebar {
+    display: none;
+    position: fixed;
+    /* ヘッダーの高さと同じに変更 */
+    top: 60px;
+    left: -100%;
+    /* ヘッダー下のリンクが隠れないよう余白 */
+    padding-top: 60px;
+    height: calc(100% - 60px); /* 下部まで伸ばす */
+    // background-color: #fff1f1;
+    background-color: #fff;
+    transition: left 0.3s ease, width 0.3s ease;
+    /* ヘッダーの背面にする */
+    z-index: 995;
+}
+
+/* 開いた際にはヘッダーより上に表示 */
+.responsive_sidebar.open {
+    z-index: 1101;
+}
+
+/* 表示中はヘッダーより前面へ */
+.responsive_sidebar.open {
+    z-index: 1101;
+}
+
+@media (max-width: 768px) {
+    .responsive_sidebar {
+        display: block;
+
+        &.open {
+            left: 0;
+            width: 260px;
+        }
+    }
+}
+
+.sidebar-nav {
+    padding: 0;
+
+    .nav-heading {
+        font-size: 12px;
+        font-weight: 600;
+        margin: 10px 0 5px 5px;
+        padding-top: 10px;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 10px 15px;
+        border-radius: 4px;
+    }
+
+    .sidebar_active .nav-link,
+    .nav-link:hover {
+        color: #000;
+        background: #fff1f1;
+    }
+
+}
+
+/* サイドバー内の各行幅を固定し、画面ごとの差で細くなるのを防ぐ */
+.sidebar .sidebar-nav,
+.sidebar .sidebar-nav > li,
+.sidebar .sidebar-nav .nav-link {
+    width: 100%;
+}
+
+  /* 通常時 */
+.sidebar {
+    position: fixed; /* ページスクロールしても常に表示 */
+    top: 60px; /* ヘッダーの高さ分だけ下にずらす */
+    left: 0;
+    height: calc(100vh - 60px); /* ヘッダーを除いた高さ */
+    /* 折りたたみ時の幅を固定（画面によって幅が変わらないようにする） */
+    width: 70px;
+    min-width: 70px;
+    max-width: 70px;
+    transition: width 0.3s ease;
+    white-space: nowrap;
+    overflow-x: hidden;
+    /* ヘッダーより背面になるように */
+    z-index: 996;
+    /* 横幅を他要素に押し込まれても縮ませない */
+    flex-shrink: 0;
+}
+
+/* サイドバーが fixed のため、本文側に専用の空き枠を確保して重なりを防ぐ */
+.sidebar_space {
+    flex: 0 0 70px;
+    width: 70px;
+    min-width: 70px;
+    max-width: 70px;
+    transition: width 0.3s ease, flex-basis 0.3s ease;
+    /* サイドバー用のスペースを常に固定幅で維持 */
+    flex-shrink: 0;
+}
+
+/* サイドバー詳細表示（展開時）は本文開始位置も右へ移動させる */
+body.sidebar-expanded .sidebar_space {
+    flex-basis: 250px;
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+}
+
+/* 展開時のサイドバー本体幅も固定（スケジュール画面でも同じ見た目を維持） */
+body.sidebar-expanded .sidebar {
+    width: 250px !important;
+    min-width: 250px;
+    max-width: 250px;
+}
+
+/* flex レイアウトを使って自動リサイズさせるため
+   固定マージンは不要に変更
+   .contents 要素は flex:1 で残り幅を占める */
+.early_contents, .main-content {
+    flex: 1 1 auto;
+    /* 横スクロール系コンテンツの最小幅要求をここで受け止め、サイドバー側が圧迫されるのを防ぐ */
+    min-width: 0;
+}
+
+/* JS 側では幅指定を行っているが、flex に任せても良い
+   必要なら JS の contents.style.width を削除/無効化 */
+
+/* collapse状態 */
+.sidebar.sidebar-collapsed {
+    /* 折りたたみ幅を常に一定にする */
+    width: 70px !important;
+    min-width: 70px;
+    max-width: 70px;
+}
+
+
+.early_contents {
+    /* flex 要素として残り幅を占有するため固定幅は不要 */
+    flex: 1 1 auto;
+    /* 念のため明示。スケジュール画面の広いテーブルでもサイドバー幅を維持する */
+    min-width: 0;
+    transition: width 0.3s ease;
+}
+
+
+/* collapse時 nav-link を中央寄せ */
+.sidebar.sidebar-collapsed .nav-link {
+    justify-content: center;
+    /* 長いメニュー名でも縦幅をそろえつつ、クリックしやすいよう少し広めにする */
+    height: 62px;
+    min-height: 62px;
+    padding: 8px 0;
+    gap: 4px;
+}
+
+/* アイコンは常に表示 */
+.sidebar .sidebar_icon {
+    font-size: 1rem;
+    display: inline-block;
+    text-align: center;
+}
+
+/* collapse時、nav-headingは非表示 */
+.sidebar.sidebar-collapsed .nav-heading {
+    display: none;
+}
+/* collapse時テキスト非表示 */
+.sidebar.sidebar-collapsed .sidebar_text {
+    display: none !important;
+}
+.sidebar.sidebar-collapsed {
+  background-color: #eee; // collapseしたのか色で分かる
+}
+
+.sidebar.sidebar-collapsed .sidebar_icon {
+    font-size: 1.3rem !important;
+    display: inline-block !important;
+    line-height: 1;
+}
+
+/* 通常のラベル（展開時のみ表示） */
+.sidebar_label {
+    display: inline;
+}
+
+/* 折りたたみ時の小さいラベル（アイコン下に表示） */
+.sidebar_mini_label {
+    display: none;
+    font-size: 10px;
+    color: #666;
+}
+.sidebar_mini_icon {
+    display: none;
+    font-size: 15px;
+    color: #666;
+}
+
+/* 折りたたみ状態のときに切り替える */
+.sidebar.sidebar-collapsed .sidebar_label {
+    display: none;
+}
+
+.sidebar.sidebar-collapsed .sidebar_mini_label {
+    display: block;
+    width: 100%;
+    /* ラベルを切らずに表示しつつ、固定したメニュー高さの中に収める */
+    padding: 0 2px;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+}
+.sidebar.sidebar-collapsed .sidebar_mini_label small {
+    display: block;
+    font-size: 9px;
+    line-height: 1.1;
+    word-break: keep-all;
+}
+.sidebar.sidebar-collapsed .nav-link .position-relative {
+    /* アイコンごとの上下余白差で、文字との隙間がずれないよう表示枠を固定する */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 22px;
+    line-height: 1;
+}
+.sidebar.sidebar-collapsed .sidebar_mini_icon {
+    display: block;
+    width: 100%;
+}
+
+/* nav-linkの折りたたみ時中央揃え */
+.sidebar.sidebar-collapsed .nav-link {
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    /* モバイルはレスポンシブサイドバーを使うため、空き枠は不要 */
+    /* モバイルでは常時表示のサイドバーは非表示にし、レスポンシブサイドバーに切り替える */
+    .sidebar {
+        display: none !important;
+    }
+
+    .sidebar_space {
+        flex-basis: 0;
+        width: 0;
+        display: none;
+        margin-right: 0 !important;
+    }
+}
+
+
+
+.nav-link span {
+    padding-right: 10px;
+}
+
+.card {
+    border: none;
+    border-radius: 0.375rem !important;
+    background-color: #fff;
+}
+
+.nav-underline {
+    .nav-link{
+        border-bottom: 2px solid transparent;
+
+        &.active {
+            border-color: $primary;
+            color: $primary !important;
+        }
+    }
+
+    .nav-link:hover {
+        border-bottom: 2px solid $primary;
+    }
+}
+
+.logo {
+
+    img {
+        max-height: 26px;
+        margin-right: 6px;
+    }
+
+    span {
+        font-size: 26px;
+        font-weight: 700;
+        color: #3d3d3d;
+        font-family: "Nunito", sans-serif;
+    }
+}
+
+@media (min-width: 1200px) {
+    .logo {
+        width: 240px;
+    }
+}
+
+.header {
+    transition: all 0.5s;
+    /* ヘッダーは最前面に置くよう上げる */
+    z-index: 1000;
+    height: 60px;
+    background-color: #fff;
+    padding-left: 20px;
+}
+
+.btn {
+    border-radius: 3px;
+}
+
+.btn-primary:hover {
+    border-color: #dc392d;
+    background-color: #dc392d;
+}
+
+.daily-edit-btn {
+    text-decoration: none;
+    border: 1px solid $secondary;
+    border-radius: 3px;
+    color: $secondary;
+}
+
+.daily-edit-btn:hover {
+    background-color: $secondary;
+    color: #fff;
+}
+
+.daily-approval-btn {
+    text-decoration: none;
+    border: 1px solid $primary;
+    border-radius: 3px;
+    color: $primary;
+}
+
+.daily-approval-btn:hover {
+    background-color: $primary;
+    color: #fff;
+}
+
+.edit-btn,
+.excel-btn {
+    border: 1px solid transparent;
+    border-radius: 3px;
+}
+
+.edit-btn:hover {
+    border: 1px solid $primary;
+}
+
+.excel-btn:hover {
+    border: 1px solid #000;
+}
+
+.day_leave_color { // 一日休暇
+    background-color: #3ec1d3;
+    color: #fff;
+}
+
+.hourly_leave_color { // 時間休暇
+    background-color: #FFBB00;
+    color: #fff;
+}
+
+.day_unpaid_color { // 一日無給
+    background-color: #3258ff;
+    color: #fff;
+}
+
+.hourly_unpaid_color { // 時間無給
+    background-color: #ff3c00;
+    color: #fff;
+}
+
+
+.other_leave_color{
+    background-color: #6c757d; /* Bootstrapのセカンダリカラー */
+    color: #fff;
+}
+.overtime_color { // 残業
+    background-color: #241D54;
+    color: #fff;
+}
+
+.toast-progress {
+    width: 100%;
+    height: 4px;
+    background-color: transparent;
+    overflow: hidden;
+    position: relative;
+}
+
+
+.toast-progress-bar {
+    height: 100%;
+    background-color: #f3e8c7;
+    width: 100%;
+    animation: toastProgressShrink 5s linear forwards;
+}
+
+@keyframes toastProgressShrink {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+@keyframes toastFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.form_clear {
+    cursor: pointer;
+}
+
+#paid_checkbox, #paid_checkbox_tab2, .worry_checkbox, .project_edit_checkbox,
+#repeat_switch, #repeat_radio_1, #repeat_radio_2, #edit_repeat_switch, #edit_repeat_radio_1, #edit_repeat_radio_2 {
+    transform: scale(1.5);
+}
+
+// .form-control,
+// .form-select,
+.form-check-input {
+    background-color: #fff;
+}
+
+/*
+* resources\views\time_card.blade.php
+*/
+.time_card{
+    height: 760px;
+}
+
+
+.Personal_work_item{
+    width: 170px;
+    height: 60px;
+}
+
+
+@media (min-width: 768px) {
+
+.vr {
+        display: block; /* 画面幅768px以上で縦線を表示 */
+        width: 1px;
+        height: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .Personal_work_item {
+        width: 100px;
+        height: 50px;
+    }
+}
+
+.icon_rotate180 {
+    transform: rotate(180deg);
+}
+/* 初期状態では非表示 */
+.br_control {
+    display: none;
+}
+
+/* 1210px未満のときに表示 */
+@media (max-width: 1209px) {
+    .br_control {
+        display: block;
+    }
+}
+/* 767px以下では再度非表示（768未満） */
+@media (max-width: 767px) {
+    .br_control {
+        display: none;
+    }
+}
+
+    /* 通常はスクロールなし */
+    .time_crad_scroll {
+        width: 100%;
+        overflow-x: auto; /* ← 横スクロールを有効にする */
+    }
+
+    .time_crad_scroll_inner {
+        width: 100%;
+    }
+
+    /* 画面幅が1220px未満になったら、テーブルに横スクロールを付ける */
+    @media (max-width: 1230px) {
+        .time_crad_scroll_inner {
+            min-width: 1500px; /* ← 内容幅を超えるようにすることでスクロールが発生 */
+        }
+    }
+
+
+/*
+* resources\views\overtime.blade.php
+*/
+
+.overtime_body{
+    background-color:  hsl(0, 0%, 98%);
+
+}
+.overtime_item{
+    width: 300px;
+}
+
+.overtime_approved{
+    width: 500px;
+    height: 400px;
+    background-color:  hsl(0, 0%, 98%);
+}
+.dropdown-content {
+    display: none;
+}
+.dropdown-content.show {
+    display: block;
+}
+.cursor-pointer:hover {
+    background-color: #f5f5f5;
+    border-color: #ff0000 !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.overtime_scroll {
+    width: 100%;
+    /* 固定の高さを設定し、縦に伸びないようにする */
+    max-height: 620px;
+    height: 620px;
+    overflow-x: auto;
+    /* 行数が増えたときに縦スクロールを有効に */
+    overflow-y: auto;
+}
+
+/* テーブル全体のレイアウトを固定にして列幅を均等に制御 */
+.overtime_scroll table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* セル内のテキストが折り返されないようにし、高さを抑制 */
+.overtime_scroll th,
+.overtime_scroll td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* スクロールバーを太めにして操作しやすく */
+.overtime_scroll::-webkit-scrollbar {
+    width: 25px;
+    height: 25px;
+}
+.overtime_scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.overtime_scroll::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+    border-radius: 7px;
+    border: 3px solid #f1f1f1;
+}
+.overtime_scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #a8a8a8;
+}
+
+/* Firefox用 */
+.overtime_scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+
+@media (max-width: 1124px) {
+    .overtime_scroll > table {
+        /* コンテンツの最小幅を確保し、スクロールコンテナ内でスクロールさせる */
+        min-width: 1500px;
+    }
+}
+
+/* 初期状態（デスクトップ） */
+.overtime_user_block {
+    display: flex;
+}
+.overtime_user_mini_block {
+    display: none;
+}
+
+/* 1150px以下のときに切り替える */
+@media(max-width: 1150px) {
+    .overtime_user_block {
+        display: none !important;
+    }
+    .overtime_user_mini_block {
+        display: block !important;
+    }
+    .overtime_info_col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+/*
+* resources\views\leave.blade.php
+*/
+@media (max-width: 999px) {
+    .table_responsive_custom {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table_responsive_custom table {
+        width: 1000px; /* 最低限の見やすい幅 */
+    }
+}
+
+@media (min-width: 1000px) {
+    .table_responsive_custom {
+        overflow-x: auto;
+    }
+
+    .table_responsive_custom table {
+        width: 100%;
+    }
+}
+.table_responsive_custom{
+    overflow-y: auto;
+    height: 600px;
+}
+
+/* スクロール用の外枠 */
+.scroll_container {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* 中身を制御する要素 */
+.scroll_inner {
+    transition: all 0.3s ease;
+}
+
+/* 1000px以上 → 縮めてでも表示させる */
+@media (min-width: 1000px) {
+    .scroll_inner {
+        min-width: 1000px; /* レイアウトに応じて調整可 */
+    }
+}
+
+/* 999px以下 → 横スクロール可能に */
+@media (max-width: 999.98px) {
+    .scroll_inner {
+        width: 1000px;
+    }
+}
+@media (min-width: 1159px) {
+    .user_mini_block {
+        display: none !important;
+    }
+}
+@media (max-width: 1159px) {
+    .user_info_col {
+        display: none !important;
+    }
+
+    .leave_info_col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+// ボタン文字削除
+@media (max-width: 1445px) {
+    .btn_label {
+        display: none;
+    }
+}
+    .narrow_box {
+        width: fit-content; /* 必要に応じて幅を指定 */
+        max-width: 19em; /* おおよそ1文字1emとして15文字分 */
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+// ボタン文字削除
+@media (max-width: 1252px) {
+    .type_lable {
+        display: none;
+    }
+    .narrow_box {
+        width: fit-content; /* 必要に応じて幅を指定 */
+        max-width: 15em; /* おおよそ1文字1emとして15文字分 */
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+}
+// 個人管理表
+
+    .manage_scroll{
+        width: 100%;
+        overflow-x: auto;
+    }
+@media (max-width: 1310px) {
+    .manage_scroll > * { /* 子要素（テーブルなど）に最小幅を指定 */
+        min-width: 1510px;
+    }
+}
+
+    .calendar_scroll{
+        width: 100%;
+        overflow-x: auto;
+    }
+/* NOTE: 元のコードでは .manage_scroll のメディアクエリが重複していました。
+   .calendar_scroll 用の指定だと思われるため、修正しています。 */
+@media (max-width: 1310px) {
+    .calendar_scroll > * { /* 子要素（テーブルなど）に最小幅を指定 */
+        min-width: 1510px;
+    }
+}
+
+.leave_info_color{
+    background-color: #e2e3e5 !important;
+}
+
+.table tr.group-a { background-color: #ffcccc !important; } /* 赤 */
+.table tr.group-b { background-color: #cce5ff !important; } /* 青 */
+.table tr.group-c { background-color: #fff5cc !important; } /* 黄色 */
+.table tr.group-d { background-color: #ffcc99 !important; } /* オレンジ */
+.table tr.group-e { background-color: #ccffcc !important; } /* 緑 */
+
+.border_bottom_1 {
+    border-bottom: 5px solid var(--bs-info) !important;
+}
+.border_bottom_2 {
+    position: relative;
+    z-index: 2;
+    border-right: 5px solid var(--bs-primary) !important;
+    border-left: 5px solid var(--bs-primary) !important;
+    border-bottom: 5px solid var(--bs-primary) !important;
+}
+.border_bottom_carried {
+    position: relative;
+    z-index: 3;
+    border-bottom: 5px solid #9acd32 !important;
+}
+.border_bottom_carried::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    bottom: -5px;
+    left: -1px;
+    z-index: 4;
+    border-bottom: 5px solid #9acd32;
+    pointer-events: none;
+}
+
+/*
+* resources\views\project.blade.php
+*/
+.search-box {
+    border-radius: 0.75rem;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    padding: 0.5rem 1rem;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#contract_list_table{
+    width: 100%;
+    min-width: 100%;
+}
+
+#list_all{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.tables {
+    width: 2000px;
+    white-space: nowrap;
+    table-layout: fixed;
+}
+
+#table_body tr:hover {
+    cursor: pointer;
+}
+
+#contract_list_table{
+    display: block;
+}
+
+#in_charge_list{
+    display: none;
+}
+
+.list-group-items{
+    background-color: #d8f6ff;
+    position: relative;
+    display: block;
+    padding: var(--bs-list-group-item-padding-y) var(--bs-list-group-item-padding-x);
+    color: var(--bs-list-group-color);
+    text-decoration: none;
+    border: var(--bs-list-group-border-width) solid var(--bs-list-group-border-color);
+}
+
+.no_space{
+    width: 100%;
+    text-decoration: none;
+    --bs-btn-padding-x: 0rem;
+    --bs-btn-padding-y: 0rem;
+}
+
+.btn-switching{
+    width: 300px;
+}
+
+.concern-switch{
+    width: auto;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.concern-switch .form-check-input{
+    width: 34px !important;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    background-size: 60%;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-outline-primary:active {
+    background-color: #dc392d;
+    color: white;
+}
+
+.project_cursor_change {
+    cursor: alias;
+}
+
+//チェックボックスなどを押したときの反応色を変更
+[type='checkbox'], [type='radio'] {
+    color: #BB3026;
+}
+
+//案件一覧タブ＞集計表
+.tally_table_year {
+    margin: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Yu Gothic UI', sans-serif;
+    background: #fbfdff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid #d8eafd;
+    table-layout: fixed;
+}
+
+.tally_table_year a {
+    text-decoration: none;
+    color: #000;
+}
+
+    /* thead １行目のボーダー */
+.tally_table_year thead tr:nth-child(1) :is(th:nth-child(3), th:nth-child(4), th:nth-child(5)) {
+    border-left: 3px double #b0c9e3;
+}
+
+    /* thead ２行目のボーダー */
+.tally_table_year thead tr:nth-child(2) :is(th:nth-child(1), th:nth-child(5), th:nth-child(9)) {
+    border-left: 3px double #b0c9e3;
+}
+
+    /* thead ２行目のボーダー */
+.tally_table_year thead tr:nth-child(2) :is(th:nth-child(2), th:nth-child(3), th:nth-child(4), th:nth-child(6), th:nth-child(7), th:nth-child(8), th:nth-child(10), th:nth-child(11), th:nth-child(12)) {
+    border-left: 1px dashed #b0c9e3;
+}
+
+    /* tbody のボーダー */
+.tally_table_year tbody tr :is(td:nth-child(3), td:nth-child(7), td:nth-child(11)) {
+    border-left: 3px double #b0c9e3;
+}
+
+    /* tbody のボーダー */
+.tally_table_year tbody tr :is(td:nth-child(4), td:nth-child(5), td:nth-child(6), td:nth-child(8), td:nth-child(9), td:nth-child(10), td:nth-child(12), td:nth-child(13), td:nth-child(14)) {
+    border-left: 1px dashed #b0c9e3;
+}
+
+    /* tfoot のボーダー */
+.tally_table_year tfoot tr :is(td:nth-child(3), td:nth-child(7), td:nth-child(11)) {
+    border-left: 3px double #b0c9e3;
+}
+
+    /* tfoot のボーダー */
+.tally_table_year tfoot tr :is(td:nth-child(4), td:nth-child(5), td:nth-child(6), td:nth-child(8), td:nth-child(9), td:nth-child(10), td:nth-child(12), td:nth-child(13), td:nth-child(14)) {
+    border-left: 1px dashed #b0c9e3;
+}
+
+.tally_table_year th, .tally_table_year td {
+    padding: 14px 10px;
+    text-align: center;
+    border-bottom: 1px dashed #c6d8eb;
+}
+
+.tally_table_year thead {
+    background: #e6f0fb;
+    color: #2c4c72;
+    font-weight: bold;
+    border-bottom: 2px solid #b0c9e3;
+}
+
+.tally_table_year tbody tr:hover {
+    background-color: #eef6fd;
+}
+
+.tally_table_year tfoot {
+    background: #dceaf9;
+    font-weight: bold;
+    border-top: 2px solid #bcd4e9;
+}
+
+.tally-select:focus {
+    border-color: #86b7fe;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.15);
+}
+
+.tally_cursor_change {
+    cursor: pointer;
+}
+
+
+//案件一覧タブ＞集計表
+.tally_table_month {
+    margin: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Yu Gothic UI', sans-serif;
+    background: #fbfdff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid #d8eafd;
+    table-layout: fixed;
+}
+
+.tally_table_month a {
+    text-decoration: none;
+    color: #000;
+}
+
+    /* thead １行目のボーダー */
+.tally_table_month thead tr:nth-child(1) :is(th:nth-child(6)) {
+    border-left: 3px double #b0c9e3;
+}
+
+    /* thead ２行目のボーダー */
+.tally_table_month thead tr:nth-child(1) :is(th:nth-child(1), th:nth-child(2), th:nth-child(3), th:nth-child(4), th:nth-child(5)) {
+    border-left: 1px dashed #b0c9e3;
+}
+
+    /* thead ２行目のボーダー */
+.tally_table_month thead tr:nth-child(2) :is(th:nth-child(3)) {
+    border-left: 3px double #b0c9e3;
+}
+
+    /* thead ２行目のボーダー */
+.tally_table_month thead tr:nth-child(2) :is(th:nth-child(1), th:nth-child(2),  th:nth-child(4), th:nth-child(5), th:nth-child(6), th:nth-child(7), th:nth-child(8), th:nth-child(9), th:nth-child(10), th:nth-child(11), th:nth-child(12)) {
+    border-left: 1px dashed #b0c9e3;
+}
+
+    /* tbody のボーダー */
+/* 成約状況の区切り（上段） */
+.tally_table_month tbody tr.month-row-top td:nth-child(6) {
+    border-left: 3px double #b0c9e3;
+}
+
+/* 成約状況 金額の区切り（下段） */
+.tally_table_month tbody tr.month-row-bottom td:nth-child(5) {
+    border-left: 3px double #b0c9e3;
+}
+
+
+    /* tbody のボーダー */
+.tally_table_month tbody tr :is(td:nth-child(1), td:nth-child(2), td:nth-child(3), td:nth-child(4), td:nth-child(5), td:nth-child(6), td:nth-child(7), td:nth-child(8), td:nth-child(9), td:nth-child(10), td:nth-child(11), td:nth-child(12), td:nth-child(13), td:nth-child(14)) {
+    border-left: 1px dashed #b0c9e3;
+}
+/* ユーザー区切り：上を実線 */
+.tally_table_month tbody tr.user-start-solid td {
+    border-top: 1px solid #b0c9e3;
+    border-bottom: 1px solid #b0c9e3;
+}
+
+/* ユーザー区切り：下を実線 */
+.tally_table_month tbody tr.user-end-solid td {
+    border-bottom: 1px solid #b0c9e3;
+}
+
+    /* tfoot のボーダー */
+/* 成約状況の区切り（上段） */
+.tally_table_month tfoot tr.month-row-top td:nth-child(6) {
+    border-left: 3px double #b0c9e3;
+}
+
+/* 成約状況 金額の区切り（下段） */
+.tally_table_month tfoot tr.month-row-bottom td:nth-child(5) {
+    border-left: 3px double #b0c9e3;
+}
+    /* tfoot のボーダー */
+.tally_table_month tfoot tr :is(td:nth-child(1), td:nth-child(2), td:nth-child(3),  td:nth-child(4), td:nth-child(5),td:nth-child(6), td:nth-child(7), td:nth-child(8), td:nth-child(9), td:nth-child(10), td:nth-child(11), td:nth-child(12), td:nth-child(13), td:nth-child(14)) {
+    border-left: 1px dashed #b0c9e3;
+}
+
+.tally_table_month th, .tally_table_month td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    text-align: end;
+    border-bottom: 1px dashed #c6d8eb;
+}
+
+/* 月次集計テーブル：折り返し禁止 */
+.tally_table_month td,
+.tally_table_month span {
+    white-space: nowrap;
+}
+
+/* 少し狭くなったら */
+@media (max-width: 1400px) {
+    .tally_table_month tbody {
+        font-size: 1.1rem;
+    }
+}
+
+/* さらに狭い場合 */
+@media (max-width: 1200px) {
+    .tally_table_month tbody {
+        font-size: 1rem;
+    }
+}
+
+/* かなり狭い場合 */
+@media (max-width: 992px) {
+    .tally_table_month tbody {
+        font-size: 0.9rem;
+    }
+}
+
+.month_tally_td {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+/* 初期状態：テキスト表示、アイコン非表示 */
+.tally-clear-icon {
+    display: none;
+}
+
+/* 1122px 以下になったら切り替え */
+@media (max-width: 1122px) {
+    .tally-clear-text {
+        display: none;
+    }
+
+    .tally-clear-icon {
+        display: inline-block;
+        font-size: 1.2rem;   /* アイコンサイズ調整 */
+        vertical-align: middle;
+    }
+}
+
+.tally_table_month thead {
+    background: #e6f0fb;
+    color: #2c4c72;
+    font-weight: bold;
+    border-bottom: 2px solid #b0c9e3;
+}
+/* 通常 hover */
+.month-row-top:hover td,
+.month-row-bottom:hover td {
+    background-color: #eef6fd;
+}
+
+/* 上を hover → 下も塗る */
+.month-row-top:hover + .month-row-bottom td {
+    background-color: #eef6fd;
+}
+
+/* 下を hover → 上も塗る */
+.month-row-top:hover td[rowspan],
+.month-row-bottom:hover td[rowspan] ~ td {
+    background-color: #eef6fd;
+}
+
+
+.tally_table_month tfoot {
+    background: #dceaf9;
+    font-weight: bold;
+    border-top: 2px solid #bcd4e9;
+}
+
+.tally-select {
+    width: 180px;
+    height: 40px;
+    padding: 4px 10px;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: #495057;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-family: 'Yu Gothic UI', sans-serif;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    /* カスタム矢印 */
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23666" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px 14px;
+    padding-right: 32px;
+}
+
+.tally-select:focus {
+    border-color: #86b7fe;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.15);
+}
+
+.tally_cursor_change {
+    cursor: pointer;
+}
+.goal-small {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    font-size: 14px;
+    color: #666;
+}
+.td-relative {
+    position: relative;
+}
+
+/*
+* resources\views\dashboard.blade.php
+*/
+
+.allowance_table_month {
+    font-family: 'Yu Gothic UI', sans-serif;
+    background: var(--bs-table-bg);
+    border: 1px solid var(--bs-border-color);
+    table-layout: fixed;
+}
+
+.allowance_table_month a {
+    text-decoration: none;
+    color: #000;
+}
+
+
+/*
+* resources\views\dashboard.blade.php
+*/
+.resize-text_1 {
+    font-size: 1.4vw;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.resize-text_2 {
+    font-size: 1vw;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/*
+* resources\views\calendar.blade.php
+*/
+:root {
+    --border-color: #d5d5d5;
+    --header-bg: #e0e0e0;
+    --holiday-bg: #ecf6ff;
+    --holiday-text: #1a73e8;
+    --sunday-bg: #fdecea;
+    --sunday-text: #d93025;
+    --saturday-bg: #ecf6ff;
+    --saturday-text: #1a73e8;
+    --event-bg: rgb(248, 248, 248);
+}
+
+.schedule_wrapper {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    background-color: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    /* 外枠は親幅を超えないように固定（横スクロールは内側で処理） */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.schedule_scroll{
+    overflow-x: auto;
+    white-space: nowrap;
+    /* 横に大きいテーブルでも、このコンテナ内だけでスクロールさせる */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* スケジュール画面のみ:
+   固定幅テーブルの影響をこの領域内に閉じ込め、
+   サイドバー側の幅が変わって見える現象を防ぐ */
+.tab-content.calendar {
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.tab-content.calendar .schedule_wrapper,
+.tab-content.calendar .schedule_scroll,
+.tab-content.calendar .table-responsive {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.schedule_table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+}
+
+@media (max-width: 1350px) {
+    .schedule_table_scroll {
+        width: 1200px; /* 固定幅 */
+    }
+}
+
+.schedule_table th, .schedule_table td {
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    vertical-align: top;
+    position: relative;
+}
+
+.schedule_table th {
+    background-color: var(--header-bg);
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #202124;
+}
+
+.schedule_table .holiday {
+    background-color: var(--holiday-bg);
+    color: var(--holiday-text);
+}
+
+.schedule_table .sunday {
+    background-color: var(--sunday-bg);
+    color: var(--sunday-text);
+}
+
+.schedule_table .saturday {
+    background-color: var(--saturday-bg);
+    color: var(--saturday-text);
+}
+
+.schedule_table td {
+    position: relative;
+}
+
+.plus-btn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 17px;
+    height: 17px;
+    border-radius: 2px;
+    border: none;
+    background-color: #66cdaa;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: background-color 0.1s, transform 0.1s;
+}
+
+.plus-btn:hover {
+    background-color: #57b89f;
+    transform: scale(1.1);
+}
+
+.event {
+    background-color: var(--event-bg) !important; /* 背景色はそのまま */
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    border-top: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.event:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.calendar .search-box {
+    height: 2rem;
+    font-size: 1em;
+    border-radius: 3px;
+    padding-bottom: 0.25rem;
+    line-height: 1.5;
+}
+
+.calendar .search-box-title {
+    height: 2rem;
+    font-size: 1em;
+    border-radius: 3px;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    line-height: 1.5;
+}
+
+.leave_tag_cursor {
+    cursor: not-allowed;
+}
+
+.day-header {
+    position: absolute;
+    top: 1px;
+    left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+//カスタムスピナー用CSS
+@keyframes growPulse {
+    0% { opacity: 0.2; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0.2; transform: scale(0.5); }
+}
+
+.custom_spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.custom_spinner .spinner-grow {
+    width: 1rem;
+    height: 1rem;
+    animation: growPulse 1.5s infinite;
+}
+
+.custom_spinner .spinner-grow:nth-child(1) {
+    animation-delay: 0s;
+}
+.custom_spinner .spinner-grow:nth-child(2) {
+    animation-delay: 0.3s;
+}
+.custom_spinner .spinner-grow:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+/*
+* resources\views\modals\schedule_registration.blade.php
+*/
+#scheduleRegModal .modal-header, #scheduleEditModal .modal-header {
+    background: #f39090;
+    color: #fff;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#scheduleRegModal .modal-title, #scheduleEditModal .modal-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+#scheduleRegModal .btn-close, #scheduleEditModal .btn-close {
+    filter: brightness(0.2) invert(1);
+    opacity: 1;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#scheduleRegModal .btn-close:hover, #scheduleEditModal .btn-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+#scheduleRegModal .modal-body, #scheduleEditModal .modal-body {
+    background-color: #ffffff;
+    font-weight: 500;
+    color: #333;
+}
+
+.schedule_hr {
+    width: 92%;
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+.weekday_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #3f936a;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-weight: bold;
+    color: #3f936a;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: background-color 0.2s, color 0.2s;
+    background-color: white;
+}
+
+.weekday_btn input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.weekday_btn input[type="checkbox"]:checked ~ span {
+    background-color: #3f936a;
+    color: white;
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.color_option {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    line-height: 25px;
+    transition: transform 0.2s ease;
+}
+
+.color_option:hover {
+    transform: scale(1.2);
+}
+
+.color_option input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.color_check {
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    display: none;
+}
+
+.color_option input[type="radio"]:checked ~ .color_check {
+    display: inline;
+}
+
+#select_user option, #unselect_user option, #edit_select_user option, #edit_unselect_user option {
+    line-height: 5;
+    padding: 6px 8px;
+}
+
+#select_user, #unselect_user, #edit_select_user, #edit_unselect_user {
+    height: 180px;
+}
+
+.schedule_btn_group {
+    display: flex;
+    justify-content: center;
+    gap: 6rem;
+    margin-top: 1rem;
+}
+
+.schedule_btn_group button {
+    flex: 1;
+    max-width: 170px;
+}
+
+#schedule_form select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+#schedule_form select:not([multiple]) option:checked {
+    background-color: transparent;
+    color: inherit;
+}
+
+#schedule_form select[multiple] option:checked {
+    background-color: transparent;
+    color: inherit;
+    border: none;
+}
+/*
+*schedule\calendar_mobile.blade.php
+*/
+
+    /* --- レイアウト --- */
+    .calendar_mobile :root {
+        --header-h: 5vh;
+        --footer-h: 10vh;
+    }
+
+    .calendar_mobile header {
+        height: var(--header-h);
+    }
+
+    .calendar_mobile main {
+        flex: 1 1 auto;
+        overflow: hidden;
+    }
+
+    .calendar_mobile footer {
+        height: var(--footer-h);
+    }
+
+    .calendar_mobile .schedule_table td {
+        padding: 3px;
+        padding-top: 20px;
+    }
+    .calendar_mobile .mobile_event {
+        font-size: 0.6rem;
+        padding: 0px;
+    }
+
+    .calendar_mobile .month {
+        flex: 0 0 100vw;                   /* 画面幅分固定 */
+        scroll-snap-align: start;          /* 先頭で止まる */
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+    }
+   /* --- フッター全体 --- */
+    .calendar_footer {
+        height: 70px;
+        font-size: 0.8rem;
+        z-index: 1050;
+
+        padding-bottom: env(safe-area-inset-bottom); /* ノッチ・ホームバー分の余白 */
+    }
+
+    /* --- フッター内レイアウト --- */
+    .calendar_footer .d-flex {
+        display: flex;
+        width: 100%;
+        align-items: stretch; /* ボタンを均等高さに */
+    }
+
+    /* --- 各ボタン共通デザイン --- */
+    .footer-btn {
+         flex: 1 1 25%; /* 均等幅で4分割 */
+        border: none;
+        background: none;
+        color: #444;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease-in-out;
+        text-align: center;
+        height: 100%; /* クリック範囲を全体に */
+    }
+
+    /* アイコン */
+    .footer-btn i {
+        font-size: 1.4rem;
+        margin-bottom: 2px;
+    }
+
+    /* ホバー */
+    .footer-btn:hover {
+        color: #444;
+        background-color: #bdffd1;
+    }
+
+    /* 押下時 */
+    .footer-btn:active {
+        background-color: #e9ecef;
+        transform: scale(0.95);
+    }
+
+    /* 選択中 */
+    .footer-btn.active {
+        color: #0d6efd;
+        font-weight: bold;
+    }
+
+    /* ノッチ・ホームバー空き */
+    .calendar_mobile body {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .calendar_mobile .month table {
+        height: 100%;
+    }
+    .calendar_mobile .flex-grow-1 {
+        height: 100%;
+    }
+    .calendar_mobile .mobile_event {
+        max-height: 1.2rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-top: 2px;
+        margin-bottom: 2px;
+    }
+    .schedule-card {       
+        padding: 10px 20px;           
+        border-radius: 8px;          
+        color: #000000;
+        cursor: pointer;              
+        transition: background-color 0.3s, transform 0.2s; 
+        user-select: none;           
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+    }
+
+    /* ホバー時の効果 */
+    .schedule-card:hover {
+        background-color: #f8f8f8;
+        transform: translateY(-2px);  
+    }
+
+    /* クリック時の効果 */
+    .schedule-card:active {
+        background-color: #f0f0f0;
+        transform: translateY(0);
+    }
+    /* 日曜日：赤文字＋淡い赤背景 */
+    .sunday-day {
+        background-color: #ffe5e5;
+        color: #d40000;
+    }
+
+    /* 土曜日：青文字＋淡い青背景 */
+    .saturday-day {
+        background-color: #e5f0ff;
+        color: #0040d4;
+    }
+
+    /* 祝日：青文字＋淡い青背景 */
+    .holiday-day {
+        background-color: #e5f0ff;
+        color: #0040d4;
+    }
+    #searchAreaMonthly {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        opacity: 0;
+    }
+    #searchAreaMonthly.show {
+        max-height: 200px;
+        opacity: 1;
+    }
+    #searchAreaWeekly {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        opacity: 0;
+    }
+    #searchAreaWeekly.show {
+        max-height: 200px;
+        opacity: 1;
+    }
+
+    .today_mobile {
+    background-color: #e7ffdd !important;
+    color : #198754 !important;
+}
+
+/*
+*schedule\calendar_mobile_registration.blade.php
+*/
+#mobileRegModal .header, #mobileEditModal .header ,#dayScheduleModal .header{ 
+    background: #f39090;
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#mobileRegModal .title, #mobileEditModal .title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+#scheduleRegModal .btn-close, #scheduleEditModal .btn-close {
+    filter: brightness(0.2) invert(1);
+    opacity: 1;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#scheduleRegModal .btn-close:hover, #scheduleEditModal .btn-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+#mobileRegModal .body, #mobileEditModal .body {
+    background-color: #ffffff;
+    font-weight: 500;
+    color: #333;
+}
+
+a.no-underline {
+    text-decoration: none;
+    color: inherit; /* 親要素と同じ色にする場合 */
+}
+a.no-underline:hover {
+    text-decoration: none; /* ホバー時も下線を表示しない */
+    color: red;
+}
+.my-swal-confirm {
+    background-color: #ffc107 !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 10px 24px  !important;
+    border-radius: 5px !important;
+    margin-right: 15px !important; 
+}
+
+.my-swal-cancel {
+    background-color: #6c757d !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 10px 24px !important;
+    border-radius: 5px !important;
+    margin-left: 15px !important; 
+}

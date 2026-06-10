@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root -e \"SHOW DATABASES;\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root -e \"SHOW TABLES;\" sysad_hub)",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sysad_hub --default-character-set=utf8 -e \"SHOW CREATE TABLE roles\\\\G SELECT * FROM roles\\\\G SHOW CREATE TABLE master_users\\\\G\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sfa --default-character-set=utf8 -e \"SHOW TABLES;\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sfa --default-character-set=utf8 -e \"SHOW CREATE TABLE users\\\\G\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root --default-character-set=utf8 -e \"SHOW DATABASES LIKE 'tenant_%';\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sysad_hub --default-character-set=utf8 -e \"SELECT id,tenant_id,login_id,email,last_name,first_name,user_status FROM users LIMIT 10;\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sysad_hub --default-character-set=utf8 -e \"SHOW CREATE TABLE role_user\\\\G\")",
+      "Bash(php -v)",
+      "Bash(php artisan *)",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sysad_hub --default-character-set=utf8 -e \"SELECT tenant_id, app_id, COUNT\\(*\\) total, SUM\\(enabled\\) enabled FROM tenant_features GROUP BY tenant_id, app_id ORDER BY tenant_id, app_id;\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sfa --default-character-set=utf8 -e \"SELECT 'auth_types' t,COUNT\\(*\\) c FROM auth_types UNION ALL SELECT 'leave_types',COUNT\\(*\\) FROM leave_types UNION ALL SELECT 'positions',COUNT\\(*\\) FROM positions UNION ALL SELECT 'departments',COUNT\\(*\\) FROM departments UNION ALL SELECT 'workplaces',COUNT\\(*\\) FROM workplaces UNION ALL SELECT 'holidays',COUNT\\(*\\) FROM holidays UNION ALL SELECT 'categories',COUNT\\(*\\) FROM categories UNION ALL SELECT 'regular_daily_works',COUNT\\(*\\) FROM regular_daily_works UNION ALL SELECT 'users',COUNT\\(*\\) FROM users UNION ALL SELECT 'system_settings',COUNT\\(*\\) FROM system_settings;\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sfa --default-character-set=utf8 -e \"SELECT * FROM auth_types;\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sfa --default-character-set=utf8 -e \"SELECT * FROM leave_types LIMIT 20;\")",
+      "Bash('C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe' -u root sysad_hub --default-character-set=utf8 -e ' *)",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sysad_hub --default-character-set=utf8 -e \"SELECT t.id,t.tenant_code,t.tenant_name,t.contract_status, \\(SELECT COUNT\\(*\\) FROM tenant_features tf WHERE tf.tenant_id=t.id AND tf.enabled=1\\) AS enabled_features FROM tenants t WHERE t.id=9;\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sysad_hub --default-character-set=utf8mb4 -e \"SELECT id, tenant_name, HEX\\(tenant_name\\) hx FROM tenants WHERE id=9;\")",
+      "Bash('C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe' -u root information_schema --default-character-set=utf8mb4 -e ' *)",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sfa --default-character-set=utf8mb4 -e \"SELECT COUNT\\(*\\) cnt FROM timestamps; SHOW CREATE TABLE timestamps\\\\G\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root sfa --default-character-set=utf8mb4 -e \"SHOW CREATE TABLE notifications\\\\G SHOW CREATE TABLE comments\\\\G\")",
+      "Bash(grep -iE \"CREATE TABLE|\\\\`[a-z_]+\\\\` \\(bigint|varchar|text|tinyint|timestamp|date|int|char|json\\)|notifiable|morph|PRIMARY KEY\")",
+      "Bash('C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe' -u root sfa --default-character-set=utf8mb4 -e ' *)",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root information_schema --default-character-set=utf8mb4 -e \"SELECT TABLE_NAME, INDEX_NAME, GROUP_CONCAT\\(COLUMN_NAME ORDER BY SEQ_IN_INDEX\\) cols FROM STATISTICS WHERE TABLE_SCHEMA='sfa' AND NON_UNIQUE=0 AND INDEX_NAME<>'PRIMARY' AND TABLE_NAME IN \\('projects','system_settings','timestamps','users'\\) GROUP BY TABLE_NAME, INDEX_NAME;\")"
+    ]
+  }
+}
